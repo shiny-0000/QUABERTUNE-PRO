@@ -1,0 +1,24 @@
+name: Compilar Quebertune Pro
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Configurar
+        run: cmake -S . -B build -A x64
+
+      - name: Compilar VST3
+        run: cmake --build build --config Release --parallel
+
+      - name: Guardar plugin
+        uses: actions/upload-artifact@v6
+        with:
+          name: QuebertunePro-VST3-Windows
+          path: build/Quebertune_artefacts/Release/VST3/
+          if-no-files-found: error
