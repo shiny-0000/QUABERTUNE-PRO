@@ -10,6 +10,9 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
+      - name: Borrar carpeta build subida por error
+        run: if (Test-Path build) { Remove-Item -Recurse -Force build }
+
       - name: Configurar
         run: cmake -S . -B build -A x64
 
